@@ -1,0 +1,5 @@
+# GSWebIT Security Policy (RFC 9116)
+Contact: mailto:gswebit23@gmail.com
+Expires: 2027-12-07T00:00:00Z
+Preferred-Languages: en
+Canonical: https://www.gswebit.com/.well-known/security.txt

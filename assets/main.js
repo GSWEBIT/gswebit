@@ -244,7 +244,7 @@ async function submitAutomatedInquiry(form,onSuccess,onError){
 // ---------------- HEADER, CTA & FOOTER ----------------
 const hdr=$('#hdr');
 if(hdr){
-  hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.png" alt="GSWebIT"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
+  hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.png" alt="" width="39" height="39"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
   <nav class="nav" aria-label="Main">${links.map(([h,t])=>{
     if(h==='services.html')return `<div class="dd"><a class="${on(h)}" href="${h}">${t} ▾</a><div class="dd-menu">${svc.map(([i,n])=>`<a href="services.html#${i}">${n}</a>`).join('')}</div></div>`;
     return `<a class="${on(h)}" href="${h}">${t}</a>`;
@@ -254,7 +254,7 @@ if(hdr){
     <div class="hdr-actions"><a class="ig-link" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradHdr',20)}</a><button type="button" class="btn acc sm" data-open-inq>Inquire now</button></div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></div>
-  <nav class="mnav" id="mnav" hidden>${links.map(([h,t])=>`<a class="${on(h)}" href="${h}">${t}</a>`).join('')}<div style="display:flex;align-items:center;justify-content:space-between;padding:.65rem 0"><a href="contact.html" style="color:var(--accent);font-weight:700;padding:0;border:0">Inquire now →</a><a class="ig-link" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradMob',20)}</a></div></nav></header>`;
+  <nav class="mnav" id="mnav" hidden>${links.map(([h,t])=>`<a class="${on(h)}" href="${h}">${t}</a>`).join('')}<div style="display:flex;align-items:center;justify-content:space-between;padding:.65rem 0"><a class="mnav-cta" href="contact.html">Inquire now →</a><a class="ig-link" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradMob',20)}</a></div></nav></header>`;
 
   applyTheme(document.documentElement.getAttribute('data-theme')||'light');
   $('#theme-toggle').onclick=()=>{
@@ -273,16 +273,16 @@ if(hdr){
 const c=$('#cta');
 if(c){
   c.className='cta '+(c.dataset.bg||'blue');
-  c.innerHTML=`<div class="cta-box rv"><div class="cta-in"><p class="eyebrow" style="margin:0;max-width:none">Get started</p><h2>Book Your Appointment Now</h2><p>Tell us about your project or pick one of our live website templates and we'll get back to you within one business day.</p><div class="btns" style="justify-content:center;margin-top:1.25rem"><button type="button" class="btn acc" data-open-inq>Book now</button><a class="btn line" href="templates.html">Browse templates</a></div></div></div>`;
+  c.innerHTML=`<div class="cta-box rv"><div class="cta-in"><p class="eyebrow">Get started</p><h2>Book Your Appointment Now</h2><p>Tell us about your project or pick one of our live website templates and we'll get back to you within one business day.</p><div class="btns" style="justify-content:center;margin-top:1.25rem"><button type="button" class="btn acc" data-open-inq>Book now</button><a class="btn line" href="templates.html">Browse templates</a></div></div></div>`;
 }
 
 const ftr=$('#ftr');
 if(ftr){
-  ftr.innerHTML=`<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><img class="ftr-logo" src="assets/logo-full.png" alt="GSWebIT"><div class="ftr-brand-meta"><p>gswebit23@gmail.com<br>+91 70429 90297 · +91 88825 11942</p><a class="ig-link ftr-ig" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradFtr',20)}</a></div></div>
-  <div><h4>Services</h4><ul>${svc.map(([i,n])=>`<li><a href="services.html#${i}">${n}</a></li>`).join('')}</ul></div>
-  <div><h4>Explore</h4><ul><li><a href="templates.html">Templates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms &amp; Policy</a></li></ul></div>
-  <div class="ftr-cta"><div><h4>Have a project in mind?</h4><p>Tell us about it and we'll take it from there.</p></div><button type="button" class="btn wht" data-open-inq>Inquire now</button></div></div>
-  <div class="legal"><div class="wrap"><span>© ${new Date().getFullYear()} GSWebIT. All rights reserved.</span><span><a href="terms.html">Terms &amp; Conditions</a> · <a href="terms.html#privacy">Privacy Policy</a></span></div></div></footer>`;
+  ftr.innerHTML=`<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><img class="ftr-logo" src="assets/logo-full.png" alt="GSWebIT Studio logo"><div class="ftr-brand-meta"><p>gswebit23@gmail.com<br>+91 70429 90297 · +91 88825 11942</p><a class="ig-link ftr-ig" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradFtr',20)}</a></div></div>
+  <div><h3>Services</h3><ul>${svc.map(([i,n])=>`<li><a href="services.html#${i}">${n}</a></li>`).join('')}</ul></div>
+  <div><h3>Explore</h3><ul><li><a href="templates.html">Templates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms &amp; Policy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div>
+  <div class="ftr-cta"><div><h3>Have a project in mind?</h3><p>Tell us about it and we'll take it from there.</p></div><button type="button" class="btn wht" data-open-inq>Inquire now</button></div></div>
+  <div class="legal"><div class="wrap"><span>© ${new Date().getFullYear()} GSWebIT. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="terms.html#privacy">Privacy Policy</a> · <a href="imprint.html">Imprint</a> · <button type="button" class="legal-btn" id="cookie-prefs-btn">Cookie preferences</button></span></div></div></footer>`;
 }
 
 let scrollTick=false;
@@ -423,9 +423,9 @@ modalHost.innerHTML=`
           </select>
         </label>
         <label>Project Details<textarea name="msg" id="inq-msg" rows="3" placeholder="Share your business, timeline, or customization ideas..."></textarea></label>
-        <p id="inq-err" role="alert" hidden style="color:#b91c1c;font-size:.82rem;font-weight:500"></p>
+        <p id="inq-err" role="alert" hidden></p>
         <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:.25rem">
-          <span style="font-size:.78rem;color:var(--mut)">Or call: <a href="tel:+917042990297" style="color:var(--brand);font-weight:600">+91 70429 90297</a></span>
+          <span style="font-size:.78rem;color:var(--mut)">Or call: <a href="tel:+917042990297" class="inq-phone-link">+91 70429 90297</a></span>
           <button type="submit" class="btn acc">Send Request →</button>
         </div>
       </form>
@@ -584,7 +584,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// ---------------- TEMPLATE CARDS RENDERER ----------------
+// ---------------- TEMPLATE CARDS RENDERER (LAZY STAGGERED HYDRATION) ----------------
 function scaleFrame(frame){
   const iframe=frame.querySelector('iframe');
   if(!iframe)return;
@@ -596,9 +596,49 @@ const frameObserver=('ResizeObserver' in window)?new ResizeObserver(entries=>{
   entries.forEach(en=>scaleFrame(en.target));
 }):null;
 
+const scheduleIdle=window.requestIdleCallback
+  ? cb=>window.requestIdleCallback(cb,{timeout:600})
+  : cb=>setTimeout(cb,150);
+
+let lazyQueue=[];
+let lazyTimer=null;
+let tplFrameObserver=null;
+
+function pumpLazyFrames(){
+  if(lazyTimer||!lazyQueue.length)return;
+  const frame=lazyQueue.shift();
+  if(!frame||!frame.isConnected){
+    pumpLazyFrames();
+    return;
+  }
+  const iframe=frame.querySelector('iframe');
+  if(iframe&&iframe.dataset.src&&!iframe.getAttribute('src')){
+    scheduleIdle(()=>{
+      if(!frame.isConnected)return;
+      iframe.src=iframe.dataset.src;
+      delete iframe.dataset.src;
+      setTimeout(()=>frame.classList.add('loaded'),1200);
+    });
+  }
+  lazyTimer=setTimeout(()=>{
+    lazyTimer=null;
+    pumpLazyFrames();
+  },180);
+}
+
+function enqueueLazyFrame(frame){
+  if(lazyQueue.includes(frame))return;
+  lazyQueue.push(frame);
+  pumpLazyFrames();
+}
+
 function renderTemplateCards(containerId='tpl-grid',filter='all'){
   const grid=document.getElementById(containerId);
   if(!grid)return;
+  if(tplFrameObserver)tplFrameObserver.disconnect();
+  lazyQueue=[];
+  if(lazyTimer){clearTimeout(lazyTimer);lazyTimer=null;}
+
   const limit=parseInt(grid.dataset.limit||'0',10);
   const homeResponsive=grid.classList.contains('g3-home')&&limit===3;
   let items=GS_TEMPLATES.filter(t=>filter==='all'||t.category===filter);
@@ -616,12 +656,13 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
         </a>
       </div>
-      <div class="tpl-frame" data-preview="${t.id}" tabindex="0" role="button" aria-label="Open live preview of ${t.title}">
-        <iframe src="${t.url}" title="${t.title} homepage preview"></iframe>
-        <div class="tpl-skeleton">Loading homepage…</div>
+      <div class="tpl-frame">
+        <iframe data-src="${t.url}" title="${t.title} homepage preview" tabindex="-1"></iframe>
+        <div class="tpl-skeleton">Loading live preview…</div>
+        <button type="button" class="tpl-frame-hit" data-preview="${t.id}" aria-label="Open live preview of ${t.title}"></button>
         <div class="tpl-hover">
-          <span class="tpl-hover-pill pri">▶ Live Preview</span>
-          <a class="tpl-hover-pill" href="${t.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Site ↗</a>
+          <button type="button" class="tpl-hover-pill pri" data-preview="${t.id}">▶ Live Preview</button>
+          <a class="tpl-hover-pill" href="${t.url}" target="_blank" rel="noopener">Open Site ↗</a>
         </div>
       </div>
       <div class="tpl-body">
@@ -643,16 +684,29 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
       </div>
     </article>`).join('');
 
+  if('IntersectionObserver' in window&&!tplFrameObserver){
+    tplFrameObserver=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          tplFrameObserver.unobserve(en.target);
+          enqueueLazyFrame(en.target);
+        }
+      });
+    },{rootMargin:'320px'});
+  }
+
   $$('.tpl-frame',grid).forEach(frame=>{
     const iframe=frame.querySelector('iframe');
-    const markLoaded=()=>frame.classList.add('loaded');
-    iframe.addEventListener('load',markLoaded);
-    setTimeout(markLoaded,900);
+    iframe.addEventListener('load',()=>{
+      if(iframe.getAttribute('src'))frame.classList.add('loaded');
+    });
     scaleFrame(frame);
     if(frameObserver)frameObserver.observe(frame);
-    frame.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();openPreviewModal(frame.dataset.preview)}
-    });
+    if(tplFrameObserver){
+      tplFrameObserver.observe(frame);
+    }else{
+      enqueueLazyFrame(frame);
+    }
   });
 
   $$('[data-preview]',grid).forEach(el=>{
@@ -680,6 +734,95 @@ if(document.getElementById('tpl-grid')){
       renderTemplateCards('tpl-grid',btn.dataset.filter);
     });
   });
+}
+
+// ---------------- COOKIE CONSENT & CONDITIONAL GTM ----------------
+const CONSENT_KEY='gs-cookie-consent';
+let gtmInjected=false;
+
+function getCookieConsent(){
+  try{
+    const val=localStorage.getItem(CONSENT_KEY);
+    return val==='accepted'||val==='declined'?val:null;
+  }catch(_){
+    return null;
+  }
+}
+
+function clearAnalyticsCookies(){
+  try{
+    const parts=location.hostname.split('.');
+    const domains=['',location.hostname];
+    if(parts.length>=2)domains.push('.'+parts.slice(-2).join('.'));
+    document.cookie.split(';').forEach(c=>{
+      const name=c.split('=')[0].trim();
+      if(/^(_ga|_gid|_gat)/.test(name)){
+        domains.forEach(d=>{
+          document.cookie=name+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');
+        });
+      }
+    });
+  }catch(_){}
+}
+
+function loadGTM(){
+  if(gtmInjected)return;
+  gtmInjected=true;
+  window['ga-disable-GTM-M47TM2V2']=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());
+  const s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtm.js?id=GTM-M47TM2V2';
+  document.head.appendChild(s);
+}
+
+const cookieBanner=document.createElement('aside');
+cookieBanner.id='cookie-banner';
+cookieBanner.setAttribute('role','dialog');
+cookieBanner.setAttribute('aria-label','Cookie preferences');
+cookieBanner.hidden=true;
+cookieBanner.innerHTML=`
+  <div class="cookie-copy">
+    <strong>Cookie preferences:</strong> We use essential storage for your theme choice and only load Google Analytics (GTM) if you accept. See our <a href="terms.html#privacy">Privacy Policy</a>.
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn line sm" id="cookie-decline">Decline</button>
+    <button type="button" class="btn acc sm" id="cookie-accept">Accept</button>
+  </div>`;
+document.body.append(cookieBanner);
+
+$('#cookie-accept').onclick=()=>{
+  try{localStorage.setItem(CONSENT_KEY,'accepted');}catch(_){}
+  cookieBanner.hidden=true;
+  loadGTM();
+  showToast('Analytics cookies accepted');
+};
+$('#cookie-decline').onclick=()=>{
+  try{localStorage.setItem(CONSENT_KEY,'declined');}catch(_){}
+  window['ga-disable-GTM-M47TM2V2']=true;
+  clearAnalyticsCookies();
+  cookieBanner.hidden=true;
+  showToast('Only essential storage enabled');
+};
+const cookiePrefsBtn=$('#cookie-prefs-btn');
+if(cookiePrefsBtn){
+  cookiePrefsBtn.onclick=()=>{
+    cookieBanner.hidden=false;
+    const accBtn=$('#cookie-accept');
+    if(accBtn)accBtn.focus();
+  };
+}
+
+const initialConsent=getCookieConsent();
+if(initialConsent==='accepted'){
+  loadGTM();
+}else if(initialConsent==='declined'){
+  window['ga-disable-GTM-M47TM2V2']=true;
+  clearAnalyticsCookies();
+}else{
+  cookieBanner.hidden=false;
 }
 
 // ---------------- AUTO-REVEALS ----------------
