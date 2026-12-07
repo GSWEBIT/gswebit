@@ -411,7 +411,7 @@ modalHost.innerHTML=`
         <p class="sub" style="margin-top:0">Submit your details below — your inquiry goes straight to GSWebIT and we'll reply directly to your email.</p>
         <label>Your Name *<input required name="name" id="inq-name" placeholder="Enter your full name"></label>
         <label>Your Email (for reply) *<input required type="email" name="email" id="inq-email" placeholder="you@gmail.com"></label>
-        <label>Phone / WhatsApp<input type="tel" name="phone" id="inq-phone" placeholder="+91 98765 43210"></label>
+        <label>Phone / WhatsApp<input type="tel" name="phone" id="inq-phone"></label>
         <label>Selected Template / Service
           <select name="topic" id="inq-topic">
             <option value="Full website build">Full website build</option>
@@ -651,10 +651,7 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
     <article class="tpl-card rv${homeResponsive&&idx===3?' mob-only-tpl':''}" style="--d:${(idx%3)*0.07}s" data-tpl-id="${t.id}">
       <div class="tpl-chrome">
         <div class="tpl-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="tpl-url" title="${t.url}"><span class="live-dot"></span><span>${t.url}</span></div>
-        <a class="tpl-open-mini" href="${t.url}" target="_blank" rel="noopener" title="Open live template in new tab" aria-label="Open ${t.title} in new tab">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-        </a>
+        <div class="tpl-url"><span class="live-dot"></span><span>${t.title.split(' — ')[0]}</span></div>
       </div>
       <div class="tpl-frame">
         <iframe data-src="${t.url}" title="${t.title} homepage preview" tabindex="-1"></iframe>
@@ -662,7 +659,6 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
         <button type="button" class="tpl-frame-hit" data-preview="${t.id}" aria-label="Open live preview of ${t.title}"></button>
         <div class="tpl-hover">
           <button type="button" class="tpl-hover-pill pri" data-preview="${t.id}">▶ Live Preview</button>
-          <a class="tpl-hover-pill" href="${t.url}" target="_blank" rel="noopener">Open Site ↗</a>
         </div>
       </div>
       <div class="tpl-body">
@@ -675,7 +671,6 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
         <div class="tpl-chips">${t.features.map(f=>`<span>${f}</span>`).join('')}</div>
         <div class="tpl-actions">
           <button type="button" class="btn brand sm" data-preview="${t.id}">▶ Live Preview</button>
-          <a class="btn line sm" href="${t.url}" target="_blank" rel="noopener">View Live ↗</a>
           <button type="button" class="btn acc sm" data-open-inq="Template: ${t.title}">Customize</button>
           <button type="button" class="btn line sm btn-icon" data-copy="${t.url}" title="Copy preview link" aria-label="Copy link for ${t.title}">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
