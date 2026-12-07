@@ -687,7 +687,7 @@ function renderTemplateCards(containerId='tpl-grid',filter='all'){
           enqueueLazyFrame(en.target);
         }
       });
-    },{rootMargin:'320px'});
+    },{rootMargin:'650px'});
   }
 
   $$('.tpl-frame',grid).forEach(frame=>{
@@ -780,7 +780,7 @@ cookieBanner.setAttribute('aria-label','Cookie preferences');
 cookieBanner.hidden=true;
 cookieBanner.innerHTML=`
   <div class="cookie-copy">
-    <strong>Cookie preferences:</strong> We use essential storage for your theme choice and only load Google Analytics (GTM) if you accept. See our <a href="terms.html#privacy">Privacy Policy</a>.
+    <strong>Cookies:</strong> Essential storage for theme only; Analytics (GTM) loads only if you accept. <a href="terms.html#privacy">Privacy Policy</a>
   </div>
   <div class="cookie-actions">
     <button type="button" class="btn line sm" id="cookie-decline">Decline</button>
@@ -788,9 +788,14 @@ cookieBanner.innerHTML=`
   </div>`;
 document.body.append(cookieBanner);
 
+function syncCookieUi(){
+  document.body.classList.toggle('has-cookie-banner',!cookieBanner.hidden);
+}
+
 $('#cookie-accept').onclick=()=>{
   try{localStorage.setItem(CONSENT_KEY,'accepted');}catch(_){}
   cookieBanner.hidden=true;
+  syncCookieUi();
   loadGTM();
   showToast('Analytics cookies accepted');
 };
@@ -799,12 +804,14 @@ $('#cookie-decline').onclick=()=>{
   window['ga-disable-GTM-M47TM2V2']=true;
   clearAnalyticsCookies();
   cookieBanner.hidden=true;
+  syncCookieUi();
   showToast('Only essential storage enabled');
 };
 const cookiePrefsBtn=$('#cookie-prefs-btn');
 if(cookiePrefsBtn){
   cookiePrefsBtn.onclick=()=>{
     cookieBanner.hidden=false;
+    syncCookieUi();
     const accBtn=$('#cookie-accept');
     if(accBtn)accBtn.focus();
   };
@@ -819,6 +826,7 @@ if(initialConsent==='accepted'){
 }else{
   cookieBanner.hidden=false;
 }
+syncCookieUi();
 
 // ---------------- AUTO-REVEALS ----------------
 $$('section .head, section .card, .steps>div, .quote, .faq>div, .split>*, .contact').forEach((el,i)=>{
