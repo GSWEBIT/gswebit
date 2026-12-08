@@ -223,7 +223,7 @@ function show(){
 $('#bar').style.width=(i/Q.length*100)+'%';
 if(i>=Q.length)return done();
 const q=Q[i];let h='<h3>'+q.t+'</h3>';
-if(q.f){h+='<label>Name<input type="text" id="n" autocomplete="name"></label><label>Email<input type="email" id="e" autocomplete="email"></label><label>WhatsApp number with country code<input type="tel" id="p" autocomplete="tel"></label><label>City and country<input type="text" id="c"></label><label>Anything Naresh should know?<textarea id="m" rows="3"></textarea></label>'}
+if(q.f){h+='<label>Name<input type="text" id="n" autocomplete="name"></label><label>Email<input type="email" id="e" autocomplete="email"></label><label>WhatsApp number with country code<input type="tel" id="p" autocomplete="tel"></label><label>City and country<input type="text" id="c" autocomplete="address-level2"></label><label>Anything Naresh should know?<textarea id="m" rows="3"></textarea></label>'}
 else{h+='<div class="opts" role="radiogroup">'+q.o.map((o,j)=>'<label><input type="radio" name="o" value="'+j+'"'+(A[q.k]===o?' checked':'')+'>'+o+'</label>').join('')+'</div>'}
 h+='<p class="err" id="err"></p><div class="row">'+(i?'<button class="btn g" id="bk">Back</button>':'<span></span>')+'<button class="btn" id="nx">'+(i==Q.length-1?'Send application':'Next')+'</button></div>';
 $('#step').innerHTML=h;
