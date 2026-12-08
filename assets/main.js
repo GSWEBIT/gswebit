@@ -43,7 +43,7 @@ const GS_TEMPLATES=[
     catLabel:'Agency & Business',
     color:'#ff5a36',
     url:'templates/nova/index.html',
-    metric:'11.3 KB lean HTML · 136 ms DOM load with built-in lead inquiry form',
+    metric:'11.3 KB HTML · 136 ms load & lead form',
     desc:'Bricolage Grotesque & Instrument Sans layout with word-animated hero, 3D tilt cards, studio photo gallery, pricing tiers, FAQ, and enquiry form.',
     features:['Word Hero Reveal','3D Tilt Cards','Pricing & FAQ','Studio Gallery']
   },
@@ -54,7 +54,7 @@ const GS_TEMPLATES=[
     catLabel:'Creator & Media',
     color:'#7c5cff',
     url:'templates/pulse/index.html',
-    metric:'9.2 KB HTML · Instant interactive rate cards & direct sponsorship CTAs',
+    metric:'9.2 KB HTML · 13 ms load & collab rates',
     desc:'Dark neon bento creator & media kit featuring character-split hero, rotating roles, live marquee, interactive glow cards, stats, and collab rates.',
     features:['Dark Neon Bento','Rotating Roles','Magnetic CTAs','Media Kit Rates']
   },
@@ -65,7 +65,7 @@ const GS_TEMPLATES=[
     catLabel:'Local & Hospitality',
     color:'#2a4bff',
     url:'templates/harbor/index.html',
-    metric:'10.9 KB HTML · Live open/closed indicator & instant table booking flow',
+    metric:'10.9 KB HTML · 10 ms load & table booking',
     desc:'Fraunces & Outfit storefront with live open/closed badge, ticker strip, stacked service slabs, menu board, sideways gallery rail, and table booking.',
     features:['Live Open Status','Interactive Menu','Horizontal Rail','Table Booking']
   },
@@ -76,7 +76,7 @@ const GS_TEMPLATES=[
     catLabel:'Luxury & Editorial',
     color:'#7a1f2b',
     url:'templates/anaheez-editorial.html',
-    metric:'Zero-framework editorial build · Built-in advisory booking intake form',
+    metric:'Zero-framework HTML · Advisory booking flow',
     desc:'High-fashion editorial layout featuring Cormorant Garamond typography, arched portrait frame, infinite marquee, advisory showcase, and enquiry form.',
     features:['Arched Portrait','Infinite Marquee','Scroll Reveals','Journal & Advisory']
   },
@@ -87,7 +87,7 @@ const GS_TEMPLATES=[
     catLabel:'Bento Portfolio',
     color:'#0e2b25',
     url:'templates/anaheez-bento.html',
-    metric:'Single-file bento portfolio · Sticky CTA routing & fast first paint',
+    metric:'Single-file bento · Sticky inquiry routing',
     desc:'Emerald & cream bento-grid architecture with a sticky navigation sidebar, Fraunces display type, four focus lenses, and integrated enquiry block.',
     features:['Sticky Sidebar','12-Col Bento Grid','Hover Cards','Editorial Quote']
   },
@@ -98,7 +98,7 @@ const GS_TEMPLATES=[
     catLabel:'Fitness & Coaching',
     color:'#F28C1B',
     url:'templates/naresh-fitness.html',
-    metric:'21.5 KB single-file funnel · 6-step client qualification & lead routing',
+    metric:'21.5 KB HTML · 10 ms load & 6-step quiz',
     desc:'Bold Anton display typography, animated stats counters, adaptive dark/light mode, FAQ accordion, and a 6-step interactive client qualification quiz.',
     features:['6-Step Quiz Form','Animated Counters','Progress Bar','FAQ Accordion']
   },
@@ -109,7 +109,7 @@ const GS_TEMPLATES=[
     catLabel:'Wellness & Yoga',
     color:'#d9694a',
     url:'templates/richa-yoga.html',
-    metric:'6-step automated class booking wizard, live batch seats & e-signature pad',
+    metric:'40.6 KB HTML · 10 ms load & 6-step booking',
     desc:'Calming animated breathing orb, live batch seat trackers, 6-step booking wizard with signature canvas pad, payment UI, and studio analytics dashboard.',
     features:['Breathing Orb','6-Step Booking','Signature Pad','Studio Dashboard']
   }
