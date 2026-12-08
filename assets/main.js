@@ -416,9 +416,9 @@ modalHost.innerHTML=`
     <div class="inq-body">
       <form class="form" id="inq-form">
         <p class="sub" style="margin-top:0">Submit your details below — your inquiry goes straight to GSWebIT and we'll reply directly to your email.</p>
-        <label>Your Name *<input required name="name" id="inq-name" placeholder="Enter your full name"></label>
-        <label>Your Email (for reply) *<input required type="email" name="email" id="inq-email" placeholder="you@gmail.com"></label>
-        <label>Phone / WhatsApp<input type="tel" name="phone" id="inq-phone"></label>
+        <label>Your Name *<input required name="name" id="inq-name" autocomplete="name" placeholder="Enter your full name"></label>
+        <label>Your Email (for reply) *<input required type="email" name="email" id="inq-email" autocomplete="email" placeholder="you@gmail.com"></label>
+        <label>Phone / WhatsApp<input type="tel" name="phone" id="inq-phone" autocomplete="tel"></label>
         <label>Selected Template / Service
           <select name="topic" id="inq-topic">
             <option value="Full website build">Full website build</option>
