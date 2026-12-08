@@ -154,12 +154,15 @@ html[data-theme="dark"] .nav>a:hover,html[data-theme="dark"] .nav>a.on,html[data
 html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
 @media(min-width:860px){.nav{display:flex}.hdr-actions{display:flex}.burger,.mnav{display:none!important}}
 
-/* Problem Band, Hero Links, Pricing, Offer Banner & Team */
-.problem-band{background:var(--tint);border-bottom:1px solid var(--line);padding:.65rem 0}
-.prob-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.25rem}
-.prob-label{margin:0;flex-shrink:0}
-.prob-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.8125rem;color:var(--mut);line-height:1.45}
-.prob-list strong{color:var(--text);font-weight:700}
+/* Problem Band (Below Hero), Hero Links, Pricing, Offer Banner & Team */
+.problem-band{border-bottom:1px solid var(--line)}
+.prob-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:768px){.prob-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}}
+.prob-card{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:1rem;padding:1.35rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 10px 28px -20px rgba(15,23,42,.22);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.prob-card:hover{transform:translateY(-4px);box-shadow:0 20px 38px -20px rgba(15,23,42,.26)}
+.prob-num{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:.6rem;background:#ffedd5;color:#9a3412;border:1px solid #fdba74;font-size:.82rem;font-weight:800;letter-spacing:.04em}
+.prob-card h3{font-size:1.05rem;line-height:1.3;color:var(--text)}
+.prob-card p{font-size:.875rem;color:var(--mut);line-height:1.55}
 
 .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin-top:.95rem;font-size:.875rem;color:#eff6ff;font-weight:500}
 .hero-links a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:600;transition:opacity .2s}
@@ -371,8 +374,9 @@ html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
   .tpl-body h3{font-size:.86rem;line-height:1.25;margin-bottom:.25rem}
   .tpl-body p{font-size:.72rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .tpl-body .tpl-proof{font-size:.66rem!important;padding:.3rem .42rem;-webkit-line-clamp:2;margin:.38rem 0 .2rem}
-  .prob-bar{flex-direction:column;align-items:flex-start;gap:.35rem}
-  .prob-list{flex-direction:column;gap:.25rem;font-size:.76rem}
+  .prob-card{padding:1.1rem 1.05rem;border-radius:.85rem}
+  .prob-card h3{font-size:1rem}
+  .prob-card p{font-size:.84rem;display:block;-webkit-line-clamp:unset;overflow:visible}
   .hero-links{font-size:.82rem;margin-top:.8rem}
   .team-certs li{font-size:.7rem;padding:.18rem .45rem}
   .tpl-chips{gap:.25rem;margin:.45rem 0 .55rem}
@@ -622,7 +626,9 @@ html[data-theme="dark"] #inq-err{color:#fca5a5!important}
 html[data-theme="dark"] .blue .eyebrow{color:#eff6ff}
 html[data-theme="dark"] .offer-banner{background:#1e1510;border-color:#7c2d12;border-left-color:#fb923c;color:#f1f5f9}
 html[data-theme="dark"] .price-card.featured{border-color:#60a5fa;box-shadow:0 16px 34px -20px rgba(0,0,0,.65)}
-html[data-theme="dark"] .price-tag{background:rgba(251,146,60,.16);color:#fdba74;border-color:rgba(251,146,60,.35)}
+html[data-theme="dark"] .price-tag,
+html[data-theme="dark"] .prob-num{background:rgba(251,146,60,.16);color:#fdba74;border-color:rgba(251,146,60,.35)}
+html[data-theme="dark"] .prob-card{background:var(--surface);border-color:var(--line);border-top-color:#fb923c;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
 html[data-theme="dark"] .price-guarantee{background:rgba(59,130,246,.14);border-color:rgba(96,165,250,.3);color:#93c5fd}
 html[data-theme="dark"] .tpl-proof{background:rgba(59,130,246,.14);border-color:rgba(96,165,250,.3);color:#93c5fd!important}
 html[data-theme="dark"] .team-certs li{background:var(--surface);border-color:var(--line);color:var(--text)}
