@@ -289,7 +289,7 @@ if(ftr){
   <div><h3>Services</h3><ul>${svc.map(([i,n])=>`<li><a href="services.html#${i}">${n}</a></li>`).join('')}</ul></div>
   <div><h3>Explore</h3><ul><li><a href="templates.html">Templates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms &amp; Policy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div>
   <div class="ftr-cta"><div><h3>Have a project in mind?</h3><p>Tell us about it and we'll take it from there.</p></div><button type="button" class="btn wht" data-open-inq>Inquire now</button></div></div>
-  <div class="legal"><div class="wrap"><span>© ${new Date().getFullYear()} GSWebIT. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="terms.html#privacy">Privacy Policy</a> · <a href="imprint.html">Imprint</a> · <button type="button" class="legal-btn" id="cookie-prefs-btn">Cookie preferences</button></span></div></div></footer>`;
+  <div class="legal"><div class="wrap"><span>© ${new Date().getFullYear()} GSWebIT. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="terms.html#privacy">Privacy Policy</a> · <a href="imprint.html">Imprint</a></span></div></div></footer>`;
 }
 
 let scrollTick=false;
@@ -739,21 +739,10 @@ if(document.getElementById('tpl-grid')){
   });
 }
 
-// ---------------- COOKIE CONSENT & CONDITIONAL GTM ----------------
-const CONSENT_KEY='gs-cookie-consent';
-let gtmInjected=false;
-
-function getCookieConsent(){
+// ---------------- PRIVACY: ZERO TRACKING COOKIES ----------------
+(function clearLegacyAnalyticsCookies(){
   try{
-    const val=localStorage.getItem(CONSENT_KEY);
-    return val==='accepted'||val==='declined'?val:null;
-  }catch(_){
-    return null;
-  }
-}
-
-function clearAnalyticsCookies(){
-  try{
+    localStorage.removeItem('gs-cookie-consent');
     const parts=location.hostname.split('.');
     const domains=['',location.hostname];
     if(parts.length>=2)domains.push('.'+parts.slice(-2).join('.'));
@@ -766,75 +755,7 @@ function clearAnalyticsCookies(){
       }
     });
   }catch(_){}
-}
-
-function loadGTM(){
-  if(gtmInjected)return;
-  gtmInjected=true;
-  window['ga-disable-GTM-M47TM2V2']=false;
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
-  window.gtag('js',new Date());
-  const s=document.createElement('script');
-  s.async=true;
-  s.src='https://www.googletagmanager.com/gtm.js?id=GTM-M47TM2V2';
-  document.head.appendChild(s);
-}
-
-const cookieBanner=document.createElement('aside');
-cookieBanner.id='cookie-banner';
-cookieBanner.setAttribute('role','dialog');
-cookieBanner.setAttribute('aria-label','Cookie preferences');
-cookieBanner.hidden=true;
-cookieBanner.innerHTML=`
-  <div class="cookie-copy">
-    <strong>Cookies:</strong> Essential storage for theme only; Analytics (GTM) loads only if you accept. <a href="terms.html#privacy">Privacy Policy</a>
-  </div>
-  <div class="cookie-actions">
-    <button type="button" class="btn line sm" id="cookie-decline">Decline</button>
-    <button type="button" class="btn acc sm" id="cookie-accept">Accept</button>
-  </div>`;
-document.body.append(cookieBanner);
-
-function syncCookieUi(){
-  document.body.classList.toggle('has-cookie-banner',!cookieBanner.hidden);
-}
-
-$('#cookie-accept').onclick=()=>{
-  try{localStorage.setItem(CONSENT_KEY,'accepted');}catch(_){}
-  cookieBanner.hidden=true;
-  syncCookieUi();
-  loadGTM();
-  showToast('Analytics cookies accepted');
-};
-$('#cookie-decline').onclick=()=>{
-  try{localStorage.setItem(CONSENT_KEY,'declined');}catch(_){}
-  window['ga-disable-GTM-M47TM2V2']=true;
-  clearAnalyticsCookies();
-  cookieBanner.hidden=true;
-  syncCookieUi();
-  showToast('Only essential storage enabled');
-};
-const cookiePrefsBtn=$('#cookie-prefs-btn');
-if(cookiePrefsBtn){
-  cookiePrefsBtn.onclick=()=>{
-    cookieBanner.hidden=false;
-    syncCookieUi();
-    const accBtn=$('#cookie-accept');
-    if(accBtn)accBtn.focus();
-  };
-}
-
-const initialConsent=getCookieConsent();
-if(initialConsent==='accepted'){
-  loadGTM();
-}else if(initialConsent==='declined'){
-  window['ga-disable-GTM-M47TM2V2']=true;
-  clearAnalyticsCookies();
-}else{
-  cookieBanner.hidden=false;
-}
-syncCookieUi();
+})();
 
 // ---------------- AUTO-REVEALS ----------------
 $$('section .head, section .card, .steps>div, .quote, .faq>div, .split>*, .contact').forEach((el,i)=>{
