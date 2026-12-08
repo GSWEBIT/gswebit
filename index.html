@@ -38,6 +38,17 @@
 <body>
   <div id="hdr"></div>
   <main>
+    <section class="problem-band" aria-labelledby="problem-heading">
+      <div class="wrap prob-bar">
+        <p class="eyebrow prob-label" id="problem-heading">The Problem</p>
+        <ul class="prob-list">
+          <li><strong>Slow, bloated sites:</strong> mobile visitors bounce before pages finish loading</li>
+          <li><strong>Hidden pricing:</strong> forced discovery calls before knowing budget fit</li>
+          <li><strong>Post-launch neglect:</strong> freelancers vanish when bugs or edits come up</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="blue hero">
       <div class="wrap hero-in" style="padding-inline:1.25rem">
         <div class="hero-anim-in">
@@ -46,13 +57,17 @@
           <p class="lead">Web design, custom development, WordPress, digital marketing, and ongoing support for growing
             service brands &amp; SaaS startups. One accountable studio from wireframe to launch—with transparent packages
             starting at $299.</p>
-          <div class="btns">
+          <div class="btns hero-primary-cta">
             <button type="button" class="btn wht" data-open-inq>Inquire now</button>
-            <a class="btn out" href="#pricing">Starting at $299</a>
-            <a class="btn out" href="#templates">Live templates</a>
-            <a class="btn out" href="services.html">Our services</a>
           </div>
-          <p style="margin-top:1rem;font-size:.88rem;color:#eff6ff;font-weight:500"><span class="price-tag" style="margin-right:.45rem">Starting at $299</span> Launch offer: 20% off for the first 5 clients this month · <a href="#pricing" style="color:#fff;text-decoration:underline;font-weight:600">See packages ↓</a></p>
+          <nav class="hero-links" aria-label="Secondary links">
+            <a href="#pricing">Starting at $299</a>
+            <span aria-hidden="true">·</span>
+            <a href="#templates">Live templates</a>
+            <span aria-hidden="true">·</span>
+            <a href="services.html">Our services</a>
+          </nav>
+          <p class="hero-offer-note"><span class="price-tag">Starting at $299</span> Launch offer: 20% off for the first 5 clients this month</p>
         </div>
         <div class="art photo">
           <img src="assets/img/hero-home.jpg" alt="Studio designer and developer reviewing responsive web layouts and conversion metrics on a desktop display">
@@ -140,6 +155,7 @@
               <li>Automated inquiry form &amp; analytics setup</li>
               <li>7-day turnaround from kickoff</li>
             </ul>
+            <p class="price-guarantee">✓ <strong>100% satisfaction guarantee</strong> — revisions until you are happy before launch.</p>
             <button type="button" class="btn brand" data-open-inq="Starter Landing Page (Starting at $299)">Start for $299</button>
           </article>
           <article class="card price-card featured">
@@ -153,6 +169,7 @@
               <li>Calendar booking &amp; CRM lead routing</li>
               <li>30 days post-launch maintenance included</li>
             </ul>
+            <p class="price-guarantee">✓ <strong>100% satisfaction guarantee</strong> — revisions until you are happy before launch.</p>
             <button type="button" class="btn acc" data-open-inq="Growth Multi-Page Website (Starting at $699)">Claim Growth Tier</button>
           </article>
           <article class="card price-card">
@@ -166,6 +183,7 @@
               <li>Security hardening &amp; WCAG accessibility audit</li>
               <li>Priority engineering &amp; launch support</li>
             </ul>
+            <p class="price-guarantee">✓ <strong>100% satisfaction guarantee</strong> — revisions until you are happy before launch.</p>
             <button type="button" class="btn brand" data-open-inq="Custom Web App / WordPress (Custom Pricing)">Scope Custom Build</button>
           </article>
         </div>
@@ -194,6 +212,44 @@
             <h3>Launch &amp; grow</h3>
             <p>We deploy with SSL, SEO metadata, and ongoing maintenance so leads keep compounding.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec tint" id="team">
+      <div class="wrap">
+        <div class="head c">
+          <p class="eyebrow">Who makes it</p>
+          <h2>Built by Suyash Arya &amp; Gopal Shahni</h2>
+          <p class="sub">You work directly with GSWebIT's co-founders—no middlemen or outsourced layers.</p>
+        </div>
+        <div class="team-grid two">
+          <article class="card team-card">
+            <h3>Suyash Arya</h3>
+            <p class="team-role">Co-Founder · Frontend, WordPress &amp; Digital Marketing</p>
+            <p><strong>Stack &amp; Tools:</strong> C, JavaScript, HTML5, CSS3, Python · WordPress, IoT, MS Office · Currently learning MERN Stack (MongoDB, Express.js, React.js, Node.js)</p>
+            <p><strong>Strengths &amp; Languages:</strong> Digital Marketing &amp; Analytics, Communication, Problem Solving, Time Management, Team Collaboration · English &amp; Hindi</p>
+            <ul class="team-certs">
+              <li>C Language — IICS GTB Nagar (2023)</li>
+              <li>DCAP — IICS GTB Nagar (2024)</li>
+              <li>Digital Marketing (NSDC) — IICS GTB Nagar (2024)</li>
+              <li>Google Analytics — Google (2024)</li>
+              <li>AI with ChatGPT (2025)</li>
+              <li>Oracle AI Foundations — Oracle (valid till 2027)</li>
+            </ul>
+          </article>
+          <article class="card team-card">
+            <h3>Gopal Shahni</h3>
+            <p class="team-role">Co-Founder · Full-Stack MERN, PHP/MySQL &amp; Cloud/AI</p>
+            <p><strong>Education &amp; Credentials:</strong> BCA · Diploma in Cloud Computing with AI</p>
+            <p><strong>Core Technical Stack:</strong> MERN Stack (MongoDB, Express.js, React.js, Node.js), PHP, MySQL, backend database architecture, and scalable cloud-backed web systems.</p>
+            <ul class="team-certs">
+              <li>BCA (Bachelor of Computer Applications)</li>
+              <li>Diploma in Cloud Computing with AI</li>
+              <li>MERN Full-Stack Development</li>
+              <li>PHP &amp; MySQL Server Architecture</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
