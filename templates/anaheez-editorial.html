@@ -355,10 +355,10 @@ footer{padding:70px 0 40px;border-top:1px solid var(--line)}
     </div>
     <form class="rv" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('sent').style.display='block'">
       <div class="two">
-        <div class="f"><label for="n">Name</label><input id="n" required></div>
-        <div class="f"><label for="c">Company</label><input id="c"></div>
+        <div class="f"><label for="n">Name</label><input id="n" autocomplete="name" required></div>
+        <div class="f"><label for="c">Company</label><input id="c" autocomplete="organization"></div>
       </div>
-      <div class="f"><label for="e">Email</label><input id="e" type="email" required></div>
+      <div class="f"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
       <div class="f"><label for="t">Enquiry type</label>
         <select id="t"><option>Advisory</option><option>Speaking</option><option>Brand partnership</option><option>Press</option></select>
       </div>

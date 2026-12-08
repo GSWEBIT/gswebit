@@ -307,8 +307,8 @@ button:hover{background:var(--coral);color:var(--deep)}
       </ul>
     </div>
     <form id="f" onsubmit="event.preventDefault();this.style.display='none';document.getElementById('sent').style.display='block'">
-      <div class="two"><input placeholder="Name" required aria-label="Name"><input placeholder="Company" aria-label="Company"></div>
-      <input type="email" placeholder="Email" required aria-label="Email">
+      <div class="two"><input placeholder="Name" autocomplete="name" required aria-label="Name"><input placeholder="Company" autocomplete="organization" aria-label="Company"></div>
+      <input type="email" placeholder="Email" autocomplete="email" required aria-label="Email">
       <select aria-label="Enquiry type"><option>Advisory</option><option>Speaking</option><option>Brand partnership</option><option>Press</option></select>
       <textarea placeholder="Tell her about the project" aria-label="Brief"></textarea>
       <button type="submit">Send enquiry</button>

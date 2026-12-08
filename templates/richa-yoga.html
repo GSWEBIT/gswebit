@@ -253,14 +253,14 @@ section{padding:64px 0}
 <div class="f"><div class="full"><label for="nm">Full name</label><input id="nm" autocomplete="name"></div>
 <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" placeholder="+91" autocomplete="tel"></div>
 <div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
-<div><label for="ag">Age</label><input id="ag" type="number" min="14" max="80"></div>
+<div><label for="ag">Age</label><input id="ag" type="number" min="14" max="80" autocomplete="off"></div>
 <div><label for="ex">Yoga experience</label><select id="ex"><option>Beginner</option><option>Some practice</option><option>Regular practitioner</option></select></div></div>
 <div class="err" id="e1" role="alert"></div><div class="nav2"><button class="btn alt" data-back>Back</button><button class="btn" data-next>Continue</button></div></div>
 <!-- 3 -->
 <div class="pane" data-p="2"><h3 id="intakeT">Health intake</h3><p class="s" id="intakeS">A quick check so Richa can keep your practice safe.</p>
 <div id="pnBox" style="display:none"><label>Where are you right now?</label>
 <div class="tri" id="tri"><button aria-pressed="false" type="button">1st trimester</button><button aria-pressed="false" type="button">2nd trimester</button><button aria-pressed="false" type="button">3rd trimester</button><button aria-pressed="false" type="button">Postnatal</button></div>
-<div class="f"><div><label for="wk" id="wkL">Weeks pregnant</label><input id="wk" type="number" min="1" max="42"></div><div><label for="dr">Doctor's name</label><input id="dr"></div></div>
+<div class="f"><div><label for="wk" id="wkL">Weeks pregnant</label><input id="wk" type="number" min="1" max="42" autocomplete="off"></div><div><label for="dr">Doctor's name</label><input id="dr" autocomplete="off"></div></div>
 <label class="chk" style="margin:14px 0"><input type="checkbox" id="clr"> My doctor has cleared me for gentle exercise</label>
 <label class="chk" style="margin-bottom:14px"><input type="checkbox" id="csec" > Postnatal only: I had a C-section</label></div>
 <label>Anything we should know?</label><div class="hq">
@@ -281,8 +281,8 @@ section{padding:64px 0}
 <div class="pane" data-p="4"><h3>Payment</h3><p class="s">Secure, direct to Richa. Demo only, so don't enter real details.</p>
 <div class="sum" id="sum"></div>
 <div class="pm" role="tablist"><button aria-selected="true" data-m="upi">UPI</button><button aria-selected="false" data-m="card">Card</button><button aria-selected="false" data-m="nb">Net banking</button></div>
-<div class="pp on" id="pp-upi"><label for="upi">UPI ID</label><input id="upi" placeholder="name@bank"></div>
-<div class="pp" id="pp-card"><div class="f"><div class="full"><label for="cn">Card number</label><input id="cn" inputmode="numeric" placeholder="Demo: any digits" maxlength="19"></div><div><label for="ce">Expiry</label><input id="ce" placeholder="MM/YY" maxlength="5"></div><div><label for="cv">CVV</label><input id="cv" inputmode="numeric" maxlength="3" placeholder="•••"></div></div></div>
+<div class="pp on" id="pp-upi"><label for="upi">UPI ID</label><input id="upi" placeholder="name@bank" autocomplete="off"></div>
+<div class="pp" id="pp-card"><div class="f"><div class="full"><label for="cn">Card number</label><input id="cn" inputmode="numeric" placeholder="Demo: any digits" maxlength="19" autocomplete="off"></div><div><label for="ce">Expiry</label><input id="ce" placeholder="MM/YY" maxlength="5" autocomplete="off"></div><div><label for="cv">CVV</label><input id="cv" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="off"></div></div></div>
 <div class="pp" id="pp-nb"><label for="bk">Choose your bank</label><select id="bk"><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra</option></select></div>
 <p class="secure">🔒 In the live version, payments are handled by Razorpay or similar, so card details never touch this site.</p>
 <div class="err" id="e4" role="alert"></div><div class="nav2"><button class="btn alt" data-back>Back</button><button class="btn" id="payBtn">Pay now</button></div></div>
