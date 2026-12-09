@@ -228,8 +228,8 @@ html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
 
 /* Interactive Animated Process Journey Stage */
 .proc-stage{position:relative;z-index:1;background:rgba(7,15,42,.34);border:1px solid rgba(255,255,255,.24);border-radius:1.1rem;padding:1.35rem 1.4rem;margin-bottom:1.65rem;box-shadow:0 24px 48px -22px rgba(7,15,40,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.proc-rail-wrap{position:relative;padding:2.35rem 0 .85rem;margin-bottom:1.05rem}
-.proc-runner{position:absolute;top:.08rem;left:calc(12.5% + var(--proc-pct,0) * .75%);transform:translateX(-50%);width:42px;height:42px;pointer-events:none;transition:left .55s var(--ease);z-index:3}
+.proc-rail-wrap{position:relative;padding:2.85rem 0 .85rem;margin-bottom:1.05rem}
+.proc-runner{position:absolute;top:0;left:calc(12.5% + var(--proc-pct,0) * .75%);transform:translateX(-50%);width:42px;height:42px;pointer-events:none;transition:left .55s var(--ease);z-index:3}
 .proc-runner.walking .stick-leg-l{animation:stickWalkL .42s ease-in-out infinite alternate}
 .proc-runner.walking .stick-leg-r{animation:stickWalkR .42s ease-in-out infinite alternate}
 .proc-runner.walking .stick-arm-l{animation:stickArmL .42s ease-in-out infinite alternate}
@@ -252,8 +252,8 @@ html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
 .proc-scene-box{display:grid;grid-template-columns:1fr;gap:1.15rem;align-items:center;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.16)}
 @media(min-width:680px){.proc-scene-box{grid-template-columns:230px 1fr;gap:1.5rem}}
 .proc-canvas{position:relative;height:142px;border-radius:.85rem;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;overflow:hidden}
-.proc-svg{width:210px;height:132px;display:block;animation:scenePop .38s var(--ease)}
-@keyframes scenePop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.proc-svg{width:210px;height:132px;display:block;animation:scenePop .32s var(--ease)}
+@keyframes scenePop{from{transform:translateY(5px) scale(.97)}to{transform:none}}
 .proc-detail{display:flex;flex-direction:column;gap:.45rem}
 .proc-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0f172a;background:#fbbf24;padding:.2rem .6rem;border-radius:99px}
 .proc-detail h3{font-size:1.22rem;color:#fff;margin:0}
@@ -289,7 +289,7 @@ html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
 
 @media(max-width:639px){
   .proc-stage{padding:.95rem .85rem;margin-bottom:1.15rem}
-  .proc-rail-wrap{padding:2.2rem .2rem .65rem;margin-bottom:.75rem}
+  .proc-rail-wrap{padding:2.65rem .2rem .65rem;margin-bottom:.75rem}
   .proc-node span:last-child{font-size:.66rem}
   .proc-canvas{height:124px}
   .proc-controls .proc-btn{flex:1 1 auto;min-height:40px}
