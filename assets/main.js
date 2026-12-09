@@ -739,6 +739,216 @@ if(document.getElementById('tpl-grid')){
   });
 }
 
+// ---------------- ANIMATED PROCESS JOURNEY (STEP 1 -> STEP 4) ----------------
+(function initProcessJourney(){
+  const stepsWrap=$('.sec.blue .steps');
+  if(!stepsWrap)return;
+  const sec=stepsWrap.closest('section');
+  const cards=[...stepsWrap.children];
+  if(cards.length!==4)return;
+
+  const SCENES=[
+    {
+      badge:'Step 01 · Blueprint & Audit',
+      title:'Stickman Scouts Your Funnel & Goals',
+      copy:'Before writing any code, we map who your buyers are, spot where mobile visitors drop off, and lock fixed transparent scope.',
+      svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
+        <circle class="anim-pulse" cx="148" cy="48" r="24" fill="none" stroke="#60a5fa" stroke-width="2"/>
+        <circle cx="148" cy="48" r="14" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="148" cy="48" r="4" fill="#fbbf24"/>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle cx="58" cy="36" r="10" fill="#1e3a8a"/>
+          <path d="M58 46v32M58 88l-12 24M58 88l12 24M58 78v10"/>
+          <path d="M58 55l-16 14"/>
+          <g class="anim-cheer"><path d="M58 54l26-6"/><circle cx="94" cy="44" r="11" stroke="#fbbf24" fill="rgba(96,165,250,.22)"/><path d="M84 52l-6 6" stroke="#fbbf24"/></g>
+        </g>
+        <g class="anim-float">
+          <circle cx="148" cy="48" r="9" fill="#fbbf24"/>
+          <path d="M144 59h8M145 63h6" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </svg>`
+    },
+    {
+      badge:'Step 02 · Wireframe & UI Craft',
+      title:'Stickman Sketches Clean High-Converting UI',
+      copy:'Every section, headline hierarchy, and mobile breakpoint is designed around clear contrast and one unmistakable call to action.',
+      svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
+        <rect x="96" y="20" width="90" height="90" rx="8" fill="rgba(255,255,255,.08)" stroke="#60a5fa" stroke-width="2"/>
+        <rect class="anim-draw" x="106" y="30" width="70" height="14" rx="4" fill="rgba(96,165,250,.35)" stroke="#93c5fd" stroke-width="1.5"/>
+        <rect class="anim-draw" x="106" y="52" width="32" height="24" rx="4" fill="rgba(251,191,36,.32)" stroke="#fbbf24" stroke-width="1.5"/>
+        <rect class="anim-draw" x="144" y="52" width="32" height="24" rx="4" fill="rgba(52,211,153,.28)" stroke="#34d399" stroke-width="1.5"/>
+        <rect x="106" y="84" width="48" height="12" rx="6" fill="#fb923c"/>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle cx="48" cy="38" r="10" fill="#1e3a8a"/>
+          <path d="M48 48v40M48 88l-11 24M48 88l11 24M48 56l-14 14"/>
+          <g class="anim-cheer"><path d="M48 56l32-12"/><path d="M80 44l14-6" stroke="#fbbf24" stroke-width="3.5"/></g>
+        </g>
+      </svg>`
+    },
+    {
+      badge:'Step 03 · Sub-1.5s Engineering',
+      title:'Stickman Ships Lean Code & Integrations',
+      copy:'We hand-code responsive HTML/CSS/JS, WordPress, or MERN/PHP systems with lazy-loaded media, security headers, and <1.5s speed.',
+      svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
+        <rect x="88" y="36" width="96" height="62" rx="7" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+        <rect class="anim-type1" x="98" y="48" width="52" height="5" rx="2.5" fill="#34d399"/>
+        <rect class="anim-type2" x="98" y="59" width="72" height="5" rx="2.5" fill="#60a5fa"/>
+        <rect class="anim-type3" x="98" y="70" width="44" height="5" rx="2.5" fill="#fbbf24"/>
+        <rect class="anim-type1" x="98" y="81" width="62" height="5" rx="2.5" fill="#fb923c"/>
+        <g class="anim-spin" stroke="#fbbf24" stroke-width="2.4" fill="none">
+          <circle cx="176" cy="26" r="8" stroke-dasharray="4 3"/><circle cx="176" cy="26" r="2.5" fill="#fbbf24"/>
+        </g>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle cx="48" cy="40" r="10" fill="#1e3a8a"/>
+          <path d="M48 50v38M48 88l-12 24M48 88l12 24"/>
+          <path class="anim-cheer" d="M48 58l28 8M48 64l30 12"/>
+        </g>
+      </svg>`
+    },
+    {
+      badge:'Step 04 · Launch & Compound Growth',
+      title:'Stickman Launches Fast & Scales Leads',
+      copy:'Live with SSL, metadata, speed optimization, and ongoing support—turning cold visitors into consistent booked calls.',
+      svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
+        <g>
+          <rect class="anim-bar1" x="128" y="84" width="12" height="28" rx="2" fill="#60a5fa"/>
+          <rect class="anim-bar2" x="145" y="70" width="12" height="42" rx="2" fill="#34d399"/>
+          <rect class="anim-bar3" x="162" y="54" width="12" height="58" rx="2" fill="#fbbf24"/>
+        </g>
+        <g class="anim-rocket">
+          <path d="M108 32c10 0 18 14 18 30h-36c0-16 8-30 18-30z" fill="#fff" stroke="#fb923c" stroke-width="2"/>
+          <circle cx="108" cy="48" r="5" fill="#1f4fd1"/>
+          <path class="anim-flame" d="M101 64l7 18 7-18z" fill="#fb923c"/>
+        </g>
+        <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle cx="52" cy="40" r="10" fill="#1e3a8a"/>
+          <path d="M52 50v38M52 88l-11 24M52 88l11 24"/>
+          <g class="anim-cheer"><path d="M52 58l-18-16M52 58l18-16"/></g>
+        </g>
+      </svg>`
+    }
+  ];
+
+  const runnerSvg=`<svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true" style="overflow:visible">
+    <g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <g class="stick-head"><circle cx="21" cy="10" r="5.5" fill="#fbbf24" stroke="#fff" stroke-width="2"/></g>
+      <path d="M21 15.5v12"/>
+      <path class="stick-arm-l" style="transform-origin:21px 18px" d="M21 18l-7 5"/>
+      <path class="stick-arm-r" style="transform-origin:21px 18px" d="M21 18l7 5"/>
+      <path class="stick-leg-l" style="transform-origin:21px 27.5px" d="M21 27.5l-6 10.5"/>
+      <path class="stick-leg-r" style="transform-origin:21px 27.5px" d="M21 27.5l6 10.5"/>
+    </g>
+  </svg>`;
+
+  const stage=document.createElement('div');
+  stage.className='proc-stage rv';
+  stage.innerHTML=`
+    <div class="proc-rail-wrap">
+      <div class="proc-runner" id="proc-runner">${runnerSvg}</div>
+      <div class="proc-track"><div class="proc-track-fill"></div></div>
+      <div class="proc-nodes" role="tablist" aria-label="Build process steps">
+        ${['Discover','Design','Develop','Launch'].map((lbl,i)=>`<button type="button" class="proc-node${i===0?' active passed':''}" role="tab" aria-selected="${i===0}" data-step-btn="${i}"><span class="proc-dot" aria-hidden="true"></span><span>${i+1}. ${lbl}</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="proc-scene-box">
+      <div class="proc-canvas" id="proc-canvas"></div>
+      <div class="proc-detail">
+        <span class="proc-badge" id="proc-badge"></span>
+        <h3 id="proc-title"></h3>
+        <p id="proc-copy"></p>
+        <div class="proc-controls">
+          <button type="button" class="proc-btn" id="proc-prev">← Prev</button>
+          <button type="button" class="proc-btn" id="proc-next">Next →</button>
+          <span class="proc-hint">Scroll or click any step to animate</span>
+        </div>
+      </div>
+    </div>`;
+
+  stepsWrap.parentNode.insertBefore(stage,stepsWrap);
+
+  const runner=$('#proc-runner',stage),
+        canvas=$('#proc-canvas',stage),
+        badge=$('#proc-badge',stage),
+        title=$('#proc-title',stage),
+        copy=$('#proc-copy',stage),
+        nodes=$$('.proc-node',stage);
+
+  let activeIdx=0;
+  let manualLockUntil=0;
+  let walkTimer=null;
+
+  cards.forEach((card,i)=>{
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','button');
+    card.setAttribute('aria-pressed',i===0?'true':'false');
+    card.addEventListener('click',()=>{manualLockUntil=Date.now()+8000;setStep(i);});
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();manualLockUntil=Date.now()+8000;setStep(i);}});
+  });
+  nodes.forEach((n,i)=>n.addEventListener('click',()=>{manualLockUntil=Date.now()+8000;setStep(i);}));
+  $('#proc-prev',stage).onclick=()=>{manualLockUntil=Date.now()+8000;setStep((activeIdx+3)%4);};
+  $('#proc-next',stage).onclick=()=>{manualLockUntil=Date.now()+8000;setStep((activeIdx+1)%4);};
+
+  function setStep(idx,smoothFromScroll=false){
+    const prev=activeIdx;
+    activeIdx=Math.max(0,Math.min(3,idx));
+    const pct=(activeIdx/3)*100;
+    if(!smoothFromScroll)stage.style.setProperty('--proc-pct',pct.toFixed(1));
+    if(prev!==activeIdx){
+      runner.classList.add('walking');
+      clearTimeout(walkTimer);
+      walkTimer=setTimeout(()=>runner.classList.remove('walking'),600);
+    }
+    const sc=SCENES[activeIdx];
+    if(prev!==activeIdx||!canvas.innerHTML){
+      canvas.innerHTML=sc.svg;
+      badge.textContent=sc.badge;
+      title.textContent=sc.title;
+      copy.textContent=sc.copy;
+    }
+    nodes.forEach((n,i)=>{
+      n.classList.toggle('active',i===activeIdx);
+      n.classList.toggle('passed',i<=activeIdx);
+      n.setAttribute('aria-selected',i===activeIdx?'true':'false');
+    });
+    cards.forEach((c,i)=>{
+      c.classList.toggle('is-active',i===activeIdx);
+      c.setAttribute('aria-pressed',i===activeIdx?'true':'false');
+    });
+  }
+  setStep(0);
+
+  let tick=false;
+  let idleTimer=null;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function updateByScroll(){
+    tick=false;
+    if(reduced||!sec||Date.now()<manualLockUntil)return;
+    const r=sec.getBoundingClientRect();
+    const vh=window.innerHeight||800;
+    if(r.bottom<0||r.top>vh)return;
+    const progress=Math.max(0,Math.min(1,(vh*0.72-r.top)/Math.max(r.height*0.68,260)));
+    stage.style.setProperty('--proc-pct',(progress*100).toFixed(1));
+    const stepFromScroll=Math.min(3,Math.floor(progress*3.99));
+    if(stepFromScroll!==activeIdx)setStep(stepFromScroll,true);
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(updateByScroll);}},{passive:true});
+
+  if(!reduced&&'IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          if(!idleTimer)idleTimer=setInterval(()=>{
+            if(Date.now()>=manualLockUntil)setStep((activeIdx+1)%4);
+          },3600);
+        }else if(idleTimer){
+          clearInterval(idleTimer);
+          idleTimer=null;
+        }
+      });
+    },{threshold:0.25}).observe(sec);
+  }
+})();
+
 // ---------------- PRIVACY: ZERO TRACKING COOKIES ----------------
 (function clearLegacyAnalyticsCookies(){
   try{
