@@ -841,7 +841,7 @@ if(document.getElementById('tpl-grid')){
   </svg>`;
 
   const stage=document.createElement('div');
-  stage.className='proc-stage rv';
+  stage.className='proc-stage';
   stage.innerHTML=`
     <div class="proc-rail-wrap">
       <div class="proc-runner" id="proc-runner">${runnerSvg}</div>
@@ -968,7 +968,7 @@ if(document.getElementById('tpl-grid')){
 })();
 
 // ---------------- AUTO-REVEALS ----------------
-$$('section .head, section .card, .steps>div, .quote, .faq>div, .split>*, .contact').forEach((el,i)=>{
+$$('section:not(.blue) .head, section .card, .quote, .faq>div, .split>*, .contact').forEach((el,i)=>{
   if(!el.classList.contains('rv')){
     el.classList.add('rv');
     el.style.setProperty('--d',((i%4)*0.06)+'s');
