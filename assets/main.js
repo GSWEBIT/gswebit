@@ -251,7 +251,7 @@ async function submitAutomatedInquiry(form,onSuccess,onError){
 // ---------------- HEADER, CTA & FOOTER ----------------
 const hdr=$('#hdr');
 if(hdr){
-  hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.png" alt="" width="39" height="39"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
+  hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.webp" alt="" width="39" height="39"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
   <nav class="nav" aria-label="Main">${links.map(([h,t])=>{
     if(h==='services.html')return `<div class="dd"><a class="${on(h)}" href="${h}">${t} ▾</a><div class="dd-menu">${svc.map(([i,n])=>`<a href="services.html#${i}">${n}</a>`).join('')}</div></div>`;
     return `<a class="${on(h)}" href="${h}">${t}</a>`;
@@ -285,7 +285,7 @@ if(c){
 
 const ftr=$('#ftr');
 if(ftr){
-  ftr.innerHTML=`<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><img class="ftr-logo" src="assets/logo-full.png" width="460" height="435" alt="GSWebIT Studio logo"><div class="ftr-brand-meta"><p>gswebit23@gmail.com<br>+91 70429 90297 · +91 88825 11942</p><a class="ig-link ftr-ig" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradFtr',20)}</a></div></div>
+  ftr.innerHTML=`<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><img class="ftr-logo" src="assets/logo-full.webp" width="460" height="435" alt="GSWebIT Studio logo"><div class="ftr-brand-meta"><p>gswebit23@gmail.com<br>+91 70429 90297 · +91 88825 11942</p><a class="ig-link ftr-ig" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradFtr',20)}</a></div></div>
   <div><h3>Services</h3><ul>${svc.map(([i,n])=>`<li><a href="services.html#${i}">${n}</a></li>`).join('')}</ul></div>
   <div><h3>Explore</h3><ul><li><a href="templates.html">Templates</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms &amp; Policy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div>
   <div class="ftr-cta"><div><h3>Have a project in mind?</h3><p>Tell us about it and we'll take it from there.</p></div><button type="button" class="btn wht" data-open-inq>Inquire now</button></div></div>
@@ -859,7 +859,7 @@ if(document.getElementById('tpl-grid')){
         <div class="proc-controls">
           <button type="button" class="proc-btn" id="proc-prev">← Prev</button>
           <button type="button" class="proc-btn" id="proc-next">Next →</button>
-          <span class="proc-hint">Scroll or click any step to animate</span>
+          <span class="proc-hint">Live walkthrough · Click any step to jump</span>
         </div>
       </div>
     </div>`;
@@ -873,79 +873,76 @@ if(document.getElementById('tpl-grid')){
         copy=$('#proc-copy',stage),
         nodes=$$('.proc-node',stage);
 
-  let activeIdx=0;
-  let manualLockUntil=0;
-  let walkTimer=null;
+  const WALK_MS=20000;
+  const HOLD_MS=1800;
+  const TOTAL_MS=WALK_MS+HOLD_MS;
+  let activeIdx=-1;
+  let loopElapsed=0;
+  let pauseUntil=0;
+  let lastTs=0;
+
+  function jumpToStep(idx){
+    const clamped=Math.max(0,Math.min(3,idx));
+    loopElapsed=(clamped/3)*WALK_MS;
+    pauseUntil=performance.now()+3500;
+    runner.classList.remove('walking');
+    renderAtPct((clamped/3)*100,clamped);
+  }
 
   cards.forEach((card,i)=>{
     card.setAttribute('tabindex','0');
     card.setAttribute('role','button');
     card.setAttribute('aria-pressed',i===0?'true':'false');
-    card.addEventListener('click',()=>{manualLockUntil=Date.now()+8000;setStep(i);});
-    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();manualLockUntil=Date.now()+8000;setStep(i);}});
+    card.addEventListener('click',()=>jumpToStep(i));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jumpToStep(i);}});
   });
-  nodes.forEach((n,i)=>n.addEventListener('click',()=>{manualLockUntil=Date.now()+8000;setStep(i);}));
-  $('#proc-prev',stage).onclick=()=>{manualLockUntil=Date.now()+8000;setStep((activeIdx+3)%4);};
-  $('#proc-next',stage).onclick=()=>{manualLockUntil=Date.now()+8000;setStep((activeIdx+1)%4);};
+  nodes.forEach((n,i)=>n.addEventListener('click',()=>jumpToStep(i)));
+  $('#proc-prev',stage).onclick=()=>jumpToStep((activeIdx+3)%4);
+  $('#proc-next',stage).onclick=()=>jumpToStep((activeIdx+1)%4);
 
-  function setStep(idx,smoothFromScroll=false){
-    const prev=activeIdx;
-    activeIdx=Math.max(0,Math.min(3,idx));
-    const pct=(activeIdx/3)*100;
-    if(!smoothFromScroll)stage.style.setProperty('--proc-pct',pct.toFixed(1));
-    if(prev!==activeIdx){
-      runner.classList.add('walking');
-      clearTimeout(walkTimer);
-      walkTimer=setTimeout(()=>runner.classList.remove('walking'),600);
-    }
-    const sc=SCENES[activeIdx];
-    if(prev!==activeIdx||!canvas.innerHTML){
+  function renderAtPct(pct,forcedIdx){
+    stage.style.setProperty('--proc-pct',pct.toFixed(2));
+    const nextIdx=typeof forcedIdx==='number'
+      ? forcedIdx
+      : (pct<22?0:pct<55?1:pct<88?2:3);
+    if(nextIdx!==activeIdx){
+      activeIdx=nextIdx;
+      const sc=SCENES[activeIdx];
       canvas.innerHTML=sc.svg;
       badge.textContent=sc.badge;
       title.textContent=sc.title;
       copy.textContent=sc.copy;
-    }
-    nodes.forEach((n,i)=>{
-      n.classList.toggle('active',i===activeIdx);
-      n.classList.toggle('passed',i<=activeIdx);
-      n.setAttribute('aria-selected',i===activeIdx?'true':'false');
-    });
-    cards.forEach((c,i)=>{
-      c.classList.toggle('is-active',i===activeIdx);
-      c.setAttribute('aria-pressed',i===activeIdx?'true':'false');
-    });
-  }
-  setStep(0);
-
-  let tick=false;
-  let idleTimer=null;
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function updateByScroll(){
-    tick=false;
-    if(reduced||!sec||Date.now()<manualLockUntil)return;
-    const r=sec.getBoundingClientRect();
-    const vh=window.innerHeight||800;
-    if(r.bottom<0||r.top>vh)return;
-    const progress=Math.max(0,Math.min(1,(vh*0.72-r.top)/Math.max(r.height*0.68,260)));
-    stage.style.setProperty('--proc-pct',(progress*100).toFixed(1));
-    const stepFromScroll=Math.min(3,Math.floor(progress*3.99));
-    if(stepFromScroll!==activeIdx)setStep(stepFromScroll,true);
-  }
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(updateByScroll);}},{passive:true});
-
-  if(!reduced&&'IntersectionObserver' in window){
-    new IntersectionObserver(entries=>{
-      entries.forEach(en=>{
-        if(en.isIntersecting){
-          if(!idleTimer)idleTimer=setInterval(()=>{
-            if(Date.now()>=manualLockUntil)setStep((activeIdx+1)%4);
-          },3600);
-        }else if(idleTimer){
-          clearInterval(idleTimer);
-          idleTimer=null;
-        }
+      nodes.forEach((n,i)=>{
+        n.classList.toggle('active',i===activeIdx);
+        n.classList.toggle('passed',i<=activeIdx);
+        n.setAttribute('aria-selected',i===activeIdx?'true':'false');
       });
-    },{threshold:0.25}).observe(sec);
+      cards.forEach((c,i)=>{
+        c.classList.toggle('is-active',i===activeIdx);
+        c.setAttribute('aria-pressed',i===activeIdx?'true':'false');
+      });
+    }
+  }
+  renderAtPct(0,0);
+
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduced){
+    function loopTick(ts){
+      if(!lastTs)lastTs=ts;
+      const dt=Math.min(ts-lastTs,100);
+      lastTs=ts;
+      if(!document.hidden&&ts>=pauseUntil){
+        loopElapsed=(loopElapsed+dt)%TOTAL_MS;
+        const walking=loopElapsed<=WALK_MS;
+        runner.classList.toggle('walking',walking);
+        const pct=walking?(loopElapsed/WALK_MS)*100:100;
+        renderAtPct(pct);
+      }else{
+        runner.classList.remove('walking');
+      }
+      requestAnimationFrame(loopTick);
+    }
+    requestAnimationFrame(loopTick);
   }
 })();
 

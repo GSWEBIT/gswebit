@@ -231,20 +231,20 @@ html[data-theme="dark"] .mnav a.mnav-cta{color:#fb923c}
 /* Interactive Animated Process Journey Stage */
 .proc-stage{position:relative;z-index:1;background:rgba(7,15,42,.34);border:1px solid rgba(255,255,255,.24);border-radius:1rem;padding:.95rem 1.15rem;margin-bottom:.95rem;box-shadow:0 20px 40px -20px rgba(7,15,40,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .proc-rail-wrap{position:relative;padding:2.25rem 0 .45rem;margin-bottom:.65rem}
-.proc-runner{position:absolute;top:0;left:calc(12.5% + var(--proc-pct,0) * .75%);transform:translateX(-50%);width:36px;height:36px;pointer-events:none;transition:left .55s var(--ease);z-index:3}
+.proc-runner{position:absolute;top:0;left:calc(12.5% + var(--proc-pct,0) * .75%);transform:translateX(-50%);width:36px;height:36px;pointer-events:none;z-index:3;will-change:left}
 .proc-runner svg{width:36px;height:36px;display:block}
-.proc-runner.walking .stick-leg-l{animation:stickWalkL .42s ease-in-out infinite alternate}
-.proc-runner.walking .stick-leg-r{animation:stickWalkR .42s ease-in-out infinite alternate}
-.proc-runner.walking .stick-arm-l{animation:stickArmL .42s ease-in-out infinite alternate}
-.proc-runner.walking .stick-arm-r{animation:stickArmR .42s ease-in-out infinite alternate}
-.proc-runner .stick-head{animation:stickBob .85s ease-in-out infinite}
+.proc-runner.walking .stick-leg-l{animation:stickWalkL .58s ease-in-out infinite alternate}
+.proc-runner.walking .stick-leg-r{animation:stickWalkR .58s ease-in-out infinite alternate}
+.proc-runner.walking .stick-arm-l{animation:stickArmL .58s ease-in-out infinite alternate}
+.proc-runner.walking .stick-arm-r{animation:stickArmR .58s ease-in-out infinite alternate}
+.proc-runner .stick-head{animation:stickBob 1.1s ease-in-out infinite}
 @keyframes stickWalkL{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
 @keyframes stickWalkR{from{transform:rotate(22deg)}to{transform:rotate(-24deg)}}
 @keyframes stickArmL{from{transform:rotate(20deg)}to{transform:rotate(-18deg)}}
 @keyframes stickArmR{from{transform:rotate(-18deg)}to{transform:rotate(20deg)}}
 @keyframes stickBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
 .proc-track{position:relative;width:75%;margin:0 auto;height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
-.proc-track-fill{height:100%;width:100%;background:linear-gradient(90deg,#60a5fa,#fbbf24,#fb923c);transform-origin:left center;transform:scaleX(calc(var(--proc-pct,0) / 100));transition:transform .55s var(--ease);border-radius:99px}
+.proc-track-fill{height:100%;width:100%;background:linear-gradient(90deg,#60a5fa,#fbbf24,#fb923c);transform-origin:left center;transform:scaleX(calc(var(--proc-pct,0) / 100));will-change:transform;border-radius:99px}
 .proc-nodes{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-13px;position:relative;z-index:2}
 .proc-node{display:flex;flex-direction:column;align-items:center;gap:.35rem;background:none;border:0;padding:0;color:#eff6ff;font:600 .78rem inherit;cursor:pointer;text-align:center}
 .proc-dot{width:20px;height:20px;border-radius:50%;background:#1e3a8a;border:3px solid rgba(255,255,255,.55);transition:transform .28s var(--ease),background .28s,border-color .28s,box-shadow .28s}
