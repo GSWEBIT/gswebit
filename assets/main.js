@@ -749,9 +749,9 @@ if(document.getElementById('tpl-grid')){
 
   const SCENES=[
     {
-      badge:'Step 01 · Blueprint & Audit',
-      title:'Stickman Scouts Your Funnel & Goals',
-      copy:'Before writing any code, we map who your buyers are, spot where mobile visitors drop off, and lock fixed transparent scope.',
+      badge:'Step 01 · Blueprint',
+      title:'Stickman Audits Your Funnel',
+      copy:'Map buyers, spot mobile drop-offs, and lock transparent fixed pricing before coding.',
       svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
         <circle class="anim-pulse" cx="148" cy="48" r="24" fill="none" stroke="#60a5fa" stroke-width="2"/>
         <circle cx="148" cy="48" r="14" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
@@ -769,9 +769,9 @@ if(document.getElementById('tpl-grid')){
       </svg>`
     },
     {
-      badge:'Step 02 · Wireframe & UI Craft',
-      title:'Stickman Sketches Clean High-Converting UI',
-      copy:'Every section, headline hierarchy, and mobile breakpoint is designed around clear contrast and one unmistakable call to action.',
+      badge:'Step 02 · UI Craft',
+      title:'Stickman Sketches Clean UI',
+      copy:'Design clear hierarchy, high-contrast copy, and responsive sections built to convert.',
       svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
         <rect x="96" y="20" width="90" height="90" rx="8" fill="rgba(255,255,255,.08)" stroke="#60a5fa" stroke-width="2"/>
         <rect class="anim-draw" x="106" y="30" width="70" height="14" rx="4" fill="rgba(96,165,250,.35)" stroke="#93c5fd" stroke-width="1.5"/>
@@ -786,9 +786,9 @@ if(document.getElementById('tpl-grid')){
       </svg>`
     },
     {
-      badge:'Step 03 · Sub-1.5s Engineering',
-      title:'Stickman Ships Lean Code & Integrations',
-      copy:'We hand-code responsive HTML/CSS/JS, WordPress, or MERN/PHP systems with lazy-loaded media, security headers, and <1.5s speed.',
+      badge:'Step 03 · Build <1.5s',
+      title:'Stickman Ships Lean Code',
+      copy:'Hand-code fast HTML/CSS/JS, WordPress, or MERN/PHP systems with sub-1.5s speed.',
       svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
         <rect x="88" y="36" width="96" height="62" rx="7" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
         <rect class="anim-type1" x="98" y="48" width="52" height="5" rx="2.5" fill="#34d399"/>
@@ -806,9 +806,9 @@ if(document.getElementById('tpl-grid')){
       </svg>`
     },
     {
-      badge:'Step 04 · Launch & Compound Growth',
-      title:'Stickman Launches Fast & Scales Leads',
-      copy:'Live with SSL, metadata, speed optimization, and ongoing support—turning cold visitors into consistent booked calls.',
+      badge:'Step 04 · Launch & Grow',
+      title:'Stickman Launches & Scales Leads',
+      copy:'Deploy with SSL, SEO metadata, and continuous support to double booked leads.',
       svg:`<svg class="proc-svg" viewBox="0 0 210 132" aria-hidden="true">
         <g>
           <rect class="anim-bar1" x="128" y="84" width="12" height="28" rx="2" fill="#60a5fa"/>
