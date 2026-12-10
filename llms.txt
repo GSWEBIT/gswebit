@@ -1,0 +1,25 @@
+# GSWebIT Studio
+
+> Web design, custom full-stack development, WordPress, digital marketing, and ongoing maintenance built to load in under 1.5s and double booked leads for growing service brands & SaaS startups.
+
+## Key Pages
+
+- [Home](https://www.gswebit.com/): Agency overview, common website problems solved, core services, transparent pricing ($299+ / $699+ / Custom), 4-step process, co-founders, and FAQs.
+- [Services & Pricing](https://www.gswebit.com/services.html): Detailed breakdown of Web Design, Web Development, Digital Marketing, WordPress Development, Support & Maintenance, and project packages.
+- [Live Templates](https://www.gswebit.com/templates.html): 7 interactive website templates with Desktop/Tablet/Mobile viewport previews across Agency/Business, Editorial, Fitness Coaching, and Yoga/Wellness.
+- [About Us](https://www.gswebit.com/about.html): Studio philosophy and co-founders Suyash Arya (Frontend, WordPress & Digital Marketing) and Gopal Shahni (Full-Stack MERN, PHP/MySQL & Cloud/AI).
+- [Contact](https://www.gswebit.com/contact.html): Direct project inquiry form and studio contact details.
+- [Imprint](https://www.gswebit.com/imprint.html) & [Terms / Privacy](https://www.gswebit.com/terms.html): Legal identity, governing law (New Delhi, India), and privacy practices.
+
+## Packages
+
+- **Starter Landing Page ($299 one-time):** Sub-1.5s mobile load optimization, custom conversion layout, inquiry form & analytics setup, 7-day turnaround, 100% satisfaction guarantee.
+- **Growth Multi-Page Website ($699 one-time):** 5–8 custom pages, technical SEO & schema, calendar booking & CRM routing, 30 days post-launch support, 100% satisfaction guarantee.
+- **Custom Web App / WordPress (Custom Pricing):** Bespoke web applications, custom WordPress themes/plugins, payment gateways, API integrations, security hardening & WCAG accessibility audit.
+
+## Contact
+
+- Email: gswebit23@gmail.com
+- Phone / WhatsApp: +91 70429 90297 / +91 88825 11942
+- Location: New Delhi, Delhi 110001, India (serving clients worldwide)
+- Instagram: https://www.instagram.com/gswebit/?hl=en
