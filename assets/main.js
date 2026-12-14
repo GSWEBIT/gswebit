@@ -165,7 +165,8 @@ async function submitAutomatedInquiry(form,onSuccess,onError){
 // ---------------- HEADER ----------------
 const hdr=$('#hdr');
 if(hdr){
-  hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.webp" alt="" width="39" height="39"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
+  if(!hdr.innerHTML.trim()){
+    hdr.innerHTML=`<header class="hdr" id="site-hdr"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/mark.webp" alt="" width="39" height="39"><span><span class="b">GS</span>Web<span class="o">IT</span></span></a>
   <nav class="nav" aria-label="Main">${links.map(([h,t])=>{
     if(h==='services.html')return `<div class="dd"><a class="${on(h)}" href="${h}">${t} ▾</a><div class="dd-menu">${svc.map(([i,n])=>`<a href="services.html#${i}">${n}</a>`).join('')}</div></div>`;
     return `<a class="${on(h)}" href="${h}">${t}</a>`;
@@ -176,6 +177,7 @@ if(hdr){
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></div>
   <nav class="mnav" id="mnav" hidden>${links.map(([h,t])=>`<a class="${on(h)}" href="${h}">${t}</a>`).join('')}<div style="display:flex;align-items:center;justify-content:space-between;padding:.65rem 0"><a class="mnav-cta" href="contact.html">Inquire now →</a><a class="ig-link" href="${IG_URL}" target="_blank" rel="noopener" title="GSWebIT on Instagram" aria-label="GSWebIT on Instagram">${igLogo('igGradMob',20)}</a></div></nav></header>`;
+  }
 
   applyTheme(document.documentElement.getAttribute('data-theme')||'light');
   $('#theme-toggle').onclick=()=>{

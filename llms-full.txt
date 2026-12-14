@@ -1,0 +1,71 @@
+# GSWebIT Studio — Full Context
+
+> GSWebIT is a web design, custom full-stack development, WordPress, digital marketing, and ongoing maintenance studio based in New Delhi, India, serving local service brands and SaaS startups worldwide. Websites are engineered to load in under 1.5s and convert visitors into booked calls.
+
+## Core Services
+
+- **Web Design:** Conversion-focused UI/UX, responsive design systems, dark/light themes, and accessibility-first layouts.
+- **Web Development:** Custom HTML/CSS/JS static sites, full-stack MERN (MongoDB, Express, React, Node.js), PHP/MySQL, API integrations, and cloud deployments.
+- **WordPress Development:** Custom themes, lightweight plugin architecture, speed optimization, and security hardening.
+- **Digital Marketing & SEO:** Technical SEO, Schema.org JSON-LD structured data, Core Web Vitals optimization, and conversion tracking.
+- **Support & Maintenance:** Post-launch updates, backups, uptime monitoring, security patching, and conversion iterations.
+
+## Transparent Packages
+
+1. **Starter Landing Page — $299 (one-time)**
+   - Sub-1.5s mobile load optimization
+   - Custom conversion-focused layout
+   - Inquiry form and analytics setup
+   - ~7-day turnaround
+   - 100% satisfaction guarantee
+
+2. **Growth Multi-Page Website — $699 (one-time)**
+   - 5–8 custom pages
+   - Technical SEO and JSON-LD schema markup
+   - Calendar booking and CRM routing
+   - 30 days post-launch support
+   - 100% satisfaction guarantee
+
+3. **Custom Web App / WordPress — Custom Pricing**
+   - Bespoke web applications or custom WordPress themes/plugins
+   - Payment gateways and third-party API integrations
+   - Security hardening and WCAG accessibility audit
+
+## 4-Step Studio Process
+
+1. **Discovery & Architecture:** Goal mapping, audience positioning, and sitemap/wireframe planning.
+2. **Design & Prototyping:** Custom UI styling, typography, and responsive component systems.
+3. **Engineering & SEO:** Clean semantic markup, performance tuning, form/API wiring, and structured data.
+4. **QA & Launch:** Cross-device testing, SSL/domain configuration, and production deployment.
+
+## Live Template Showcase (`https://www.gswebit.com/templates.html`)
+
+Interactive preview gallery with Desktop, Tablet, and Mobile viewport switching across 7 concepts:
+- **Studio Nova** (Creative Agency & Small Business)
+- **Pulse** (Dark Neon Creator & Influencer Media Kit)
+- **Harbor Bakehouse** (Neighbourhood Café & Local Business)
+- **Anaheez Editorial** (Luxury Editorial Personal Brand)
+- **Anaheez Bento** (Emerald & Cream Bento-Grid Personal Website)
+- **Naresh Fitness** (Sports & Online Fitness Coaching with Qualification Quiz)
+- **Richa Yoga** (Power Yoga & Pre/Postnatal Studio Booking)
+
+## Leadership
+
+- **Suyash Arya** — Co-Founder (Frontend Engineering, WordPress & Digital Marketing)
+- **Gopal Shahni** — Co-Founder (Full-Stack MERN, PHP/MySQL & Cloud/AI)
+
+## Contact & Legal
+
+- **Website:** https://www.gswebit.com/
+- **Email:** gswebit23@gmail.com
+- **Phone / WhatsApp:** +91 70429 90297 / +91 88825 11942
+- **Location:** New Delhi, Delhi 110001, India (Serving clients worldwide)
+- **Instagram:** https://www.instagram.com/gswebit/?hl=en
+- **Key Pages:**
+  - Home: https://www.gswebit.com/
+  - Services: https://www.gswebit.com/services.html
+  - Templates: https://www.gswebit.com/templates.html
+  - About: https://www.gswebit.com/about.html
+  - Contact: https://www.gswebit.com/contact.html
+  - Terms & Privacy: https://www.gswebit.com/terms.html
+  - Imprint: https://www.gswebit.com/imprint.html
